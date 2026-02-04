@@ -1,0 +1,55 @@
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+# Ruff — новый линтер вместо isort + flake8
+[tool.ruff]
+preview = true
+line-length = 88        # максимальная длина строки
+exclude = [".venv", "alembic"]
+fix = true
+
+[tool.ruff.lint]
+# Настройки линтинга
+ignore = ["E501", "F401", "F541", "E203", "B008"]  # игнорируем длинные строки, неиспользуемые импорты, Depends(....) в аргументах
+select = ["E", "F", "B", "I"]               # базовый набор правил: pycodestyle, pyflakes, bugbear, import
+
+[tool.ruff.lint.per-file-ignores]
+"**/conftest.py" = ["E402"]
+
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+strict = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = [
+  "-v",
+  "--html=tests/report.html",
+  "--self-contained-html",
+  "--cov=src",
+  "--cov-report=html:tests/htmlcov",
+]
+
+[tool.coverage.run]
+data_file = "tests/.coverage"
+branch = true
+concurrency = ["greenlet"]  # greenlet для SQLAlchemy + FastAPI
+
+[tool.coverage.paths]
+source = ["src/"]
+
+[tool.coverage.report]
+omit = [
+  "src/main.py",
+  "src/core/config.py",
+  "src/core/logging.py"
+]
+exclude_lines = [
+  "pragma: no cover",
+  "raise AssertionError",
+  "raise NotImplementedError",
+]
