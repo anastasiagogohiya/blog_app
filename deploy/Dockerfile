@@ -16,6 +16,7 @@ RUN mkdir -p /app/media && chmod 777 /app/media
 COPY src/ ./src/
 COPY alembic/ ./alembic/
 COPY deploy/entrypoint.sh ./entrypoint.sh
+COPY .env.example .env.example
 
 # Запуск контейнера
 RUN chmod +x ./entrypoint.sh

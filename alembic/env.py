@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from src.core.config import settings
 from src.db.base import Base
-from src.models import *
+from src.models import UserModel, TweetModel, MediaModel
+from src.models.associations import likes, tweet_media, followers_table
 
 config = context.config
 
@@ -21,7 +22,7 @@ config = context.config
 
 target_metadata = Base.metadata
 
-# ✅ SYNCHRONNYЙ URL для Alembic (asyncpg → psycopg2)
+# URL для Alembic (asyncpg → psycopg2)
 sync_db_url = settings.database_url.replace("+asyncpg", "+psycopg2")
 
 
