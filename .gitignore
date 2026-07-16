@@ -86,7 +86,6 @@ static/*.pyc
 # -----------------------------
 # Кэш Docker и инструменты анализа кода
 # -----------------------------
-.dockerignore
 coverage.xml
 .coverage.*
 *.cover

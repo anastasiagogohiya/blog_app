@@ -61,13 +61,13 @@ Docker Compose 5.0.2
 
 ### Быстрый запуск за 2 минуты
 ```bash
-git clone https://gitlab.skillbox.ru/anastasiia_gogokhiia/python_advanced_diploma
-cd microblogging_service
-docker-compose up -d
+git clone https://github.com/anastasiagogohiya/blog_app.git
+cd blog_app
+docker compose up -d
 ```
 
 При выполнении команды docker-compose up -d автоматически:
-- Поднимается PostgreSQL(.env не нужен!)
+- Поднимается PostgreSQL(.env не нужен!, переменные в docker-compose.yml)
 - Применяются миграции Alembic
 - Создаются таблицы БД
 - Загружаются тестовые пользователи
@@ -85,11 +85,11 @@ docker compose logs
 ### Проверка работы приложения
 Просмотр живых логов:
 ```bash
-docker-compose logs -f api
+docker compose logs -f api
 ```
 Проверка созданных таблиц в базе данных:
 ```bash
-docker-compose exec db psql microblog -U postgres -c "\dt"
+docker compose exec db psql microblog -U postgres -c "\dt"
 ```
 
 ### Документация

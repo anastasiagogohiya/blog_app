@@ -17,6 +17,9 @@ done
 
 cd /app
 
+mkdir -p /app/alembic/versions
+chmod 777 /app/alembic/versions
+
 
 # Автомиграция Алембик
 if [ ! "$(ls -A alembic/versions/ 2>/dev/null)" ]; then
